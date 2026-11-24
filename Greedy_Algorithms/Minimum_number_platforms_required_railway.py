@@ -1,3 +1,6 @@
+#Time Complexity: O(N2), because for every arrival time, all trains are scanned.
+#Space Complexity: O(1), because constant space is used.
+
 def minimum_platforms(arr,dep):
     maxcnt=0
     for i in range(len(arr)):
