@@ -16,6 +16,7 @@ def minimum_platforms(arr,dep):
                 cnt+=1
         maxcnt=max(maxcnt,cnt)
     return maxcnt
+    
 arri=list(map(int,input("Enter the arrival times: ").split(",")))
 dep=list(map(int,input("Enter the departure times: ").split(",")))
 print("The minimum number of platforms required is:",minimum_platforms(arri,dep))
