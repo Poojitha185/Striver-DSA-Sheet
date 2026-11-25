@@ -1,3 +1,6 @@
+#Time Complexity: O(N log N), because both arrays are sorted, and the two-pointer scan takes linear time.
+#Space Complexity: O(1) extra space, if sorting is done in place.
+
 def minimum_platforms(arr,dep):
     maxcnt=0
     i=0
