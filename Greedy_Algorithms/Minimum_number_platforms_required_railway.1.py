@@ -5,6 +5,7 @@
 #Keep two pointers: one for arrivals and one for departures. These pointers compare the next arrival with the earliest pending departure.
 #If the next arrival time is less than or equal to the next departure time, increase the current platform count because this train cannot reuse that still-occupied platform.  Otherwise, decrease the current platform count because a train has departed before the next arrival, freeing one platform.
 #Track the largest current platform count during the sweep. That largest value is the answer because it represents the busiest moment at the station.
+
 def minimum_platforms(arr,dep):
     maxcnt=0
     i=0
@@ -21,6 +22,7 @@ def minimum_platforms(arr,dep):
             j+=1
         maxcnt=max(maxcnt,cnt)
     return maxcnt
+
 arri=list(map(int,input("Enter the arrival times: ").split(",")))
 dep=list(map(int,input("Enter the departure times: ").split(",")))
 print("The minimum number of platforms required is:",minimum_platforms(arri,dep))
