@@ -25,7 +25,10 @@ jobs = []
 for i in arr:
     jobs.append(job(i[0], i[1], i[2]))
 n = len(jobs)
-print(job_sequencing(jobs, n))
+
+cnt, totalprofit = job_sequencing(jobs, n)
+print(f"Number of jobs scheduled: {cnt}")
+print(f"Total profit: {totalprofit}")
 
 
      
