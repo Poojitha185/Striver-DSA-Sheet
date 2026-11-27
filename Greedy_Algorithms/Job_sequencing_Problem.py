@@ -1,6 +1,9 @@
 #Time Complexity: O(N log N + N * M). Sorting the entire job array natively takes O(N log N) time. The outer loop traverses the N jobs, and the inner loop travels backward up to the maximum deadline M, resulting in an additional worst-case time complexity of O(N * M).
 #Space Complexity: O(M). We strictly allocate auxiliary memory for the timeline tracking array which scales linearly with the absolute highest deadline integer M.
 
+#A job with larger profit is more valuable because every scheduled job consumes exactly one time slot. Therefore, profitable jobs should be considered before less profitable jobs.
+#After a job is chosen, placing it in the latest free slot before its deadline is safe. This keeps earlier slots open for jobs that may have smaller deadlines. If no valid slot exists for that job, scheduling it would block a better already chosen set, so it is skipped.
+#This greedy choice works because each accepted job is placed without reducing the chance of scheduling other high-profit jobs as much as possible
 
 class job:
     def __init__(self,job_id ,deadline, profit):
