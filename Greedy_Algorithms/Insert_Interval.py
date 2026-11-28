@@ -1,3 +1,6 @@
+#Time Complexity: O(N). The algorithm utilizes a single pointer that strictly moves forward. Every interval in the array is inspected exactly one time, resulting in an impeccably optimal linear execution.
+#Space Complexity: O(N). We still physically require an auxiliary data structure to construct and securely hold the newly assembled schedule before returning it.
+
 def insert_interval(intervals,new_interval):
     res=[]
     i=0
