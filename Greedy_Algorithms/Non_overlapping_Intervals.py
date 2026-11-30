@@ -17,5 +17,5 @@ def non_overlapping_intervals(intervals):
     return cnt
 
 import ast
-intervals = ast.literal_eval(input("Enter intervals: "))
+intervals = ast.literal_eval(input("Enter intervals: "))     #it takes the input from the user in the form of a list of intervals and converts it into a Python list using ast.literal_eval() function. This allows the user to input intervals in a readable format, such as [[1,2],[2,3],[3,4]], and have them processed correctly by the program.
 print("Minimum Number of intervals to remove:", non_overlapping_intervals(intervals))
