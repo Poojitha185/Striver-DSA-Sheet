@@ -1,6 +1,10 @@
 #Time Complexity: O(N log N). The absolute bottleneck of this algorithm is sorting the intervals based on their end times. The loop itself only visits each interval once, meaning it operates in linear O(N) time, but the overall time complexity is constrained by the initial sorting process.
 #Space Complexity: O(1). We strictly use a couple of integer variables to track the end time and the removal count. Note that some built-in language sorting functions may secretly use O(log N) auxiliary stack space beneath the hood, but no dynamic data structures are allocated.
 
+#The goal is to keep as many non-overlapping intervals as possible. If two candidate intervals are available, keeping the one that ends earlier is safer because it blocks less future time.
+#Sorting by end time makes this greedy choice direct. The first interval is kept. After that, each interval is compared with the end time of the last kept interval. If its start time is smaller than that end time, it overlaps and must be removed. Otherwise, it can be kept, and the last kept end time is updated.
+#This works because every kept interval ends as early as possible among the remaining choices, so future intervals get the best chance to fit.
+
 def non_overlapping_intervals(intervals):
     intervals.sort(key=lambda x: x[1])
     cnt = 0
