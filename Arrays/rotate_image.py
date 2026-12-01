@@ -1,3 +1,10 @@
+#TC: O(n^2) where n is the number of rows in the matrix
+#SC: O(1) as we are not using any extra space
+
+#Inplace rotation of a square matrix by 90 degrees clockwise
+#Firsty transpose the matrix and then reverse each row
+#We use square matrix transpose method to transpose the matrix in place
+
 class Solution:
     def rotate(self, matrix: list[list[int]]) -> None:
         """
