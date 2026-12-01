@@ -9,7 +9,7 @@
   #- In the worst case, no intervals overlap, so all n intervals are stored.
 
 #This complexity assumes the intervals are already sorted by starting point. If they are not sorted, you need to sort them first, making TC O(n log n).
-
+#works only for intervals sorted by starting point. 
 def merge_overlapping_intervals(intervals):
     cnt = 0
     i = 0
