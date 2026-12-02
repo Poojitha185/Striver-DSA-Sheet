@@ -1,3 +1,6 @@
+#Time Complexity: O(N log N). Sorting the array requires O(N log N) operations. The subsequent array traversal loop visits every single item exactly once, executing in strictly linear O(N) time, which makes sorting the absolute bottleneck.
+#Space Complexity: O(N). Auxiliary memory is allocated to build and safely hold the final merged result array before returning it to the caller.
+
 def merge_overlapping_intervals(intervals):
     if len(intervals) <= 1:
             return intervals
