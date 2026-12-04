@@ -1,3 +1,6 @@
+#TC: O(3N)
+#SC: O(2N)
+
 def candy(ratings):
     n=len(ratings)
     left=[0]*n
