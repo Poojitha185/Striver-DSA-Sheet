@@ -1,5 +1,5 @@
-#TC: O(3N)
-#SC: O(2N)
+#TC: O(3N) for using 3 loops to traverse the ratings array. The first loop is used to fill the left array, the second loop is used to fill the right array, and the third loop is used to calculate the sum of maximum values from both arrays.
+#SC: O(2N) for using two arrays of size N each.
 
 def candy(ratings):
     n=len(ratings)
@@ -20,5 +20,6 @@ def candy(ratings):
     for i in range(n):
         sum+=max(left[i],right[i])
     return sum
+
 ratings=list(map(int,input("enter the ratings: ").split(',')))
 print("The absolute minimum number of candies needed to distribute to satisfy all conditions:", candy(ratings))
