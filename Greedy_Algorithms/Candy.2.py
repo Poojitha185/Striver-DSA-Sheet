@@ -17,7 +17,8 @@ def minimum_sum(ratings):
        if(ratings[i]==ratings[i-1]):
            sum+=1
            i+=1
-           continue
+           continue                       #If the current rating is equal to the previous rating, we simply add 1 candy for the current child and move to the next child. This is because equal ratings do not require any additional candies beyond the minimum of 1 candy per child.
+       
        peak=1
        while(i<n and ratings[i]>ratings[i-1]):
            peak+=1
@@ -27,7 +28,7 @@ def minimum_sum(ratings):
        down=1
        while(i<n and ratings[i]<ratings[i-1]):
            down+=1
-           sum+=down-1
+           sum+=down-1                        #We subtract 1 here because the peak has already been counted in the previous loop, and we don't want to double-count it.
            i+=1
        
        if(down>peak):
