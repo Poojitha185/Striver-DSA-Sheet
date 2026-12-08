@@ -1,3 +1,6 @@
+# TC: O(3^n) - Three recursive choices for every '*'
+# SC: O(n) - Recursion stack space
+
 def is_valid(s,ind,cnt):
     if cnt<0:
         return False
