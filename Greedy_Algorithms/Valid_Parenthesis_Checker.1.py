@@ -1,3 +1,8 @@
+#TC: O(n) - Single pass through the string
+#SC: O(1) - Constant space used for min and max counters
+
+#Range approach
+
 def is_valid(s):
     min=0
     max=0
@@ -16,5 +21,6 @@ def is_valid(s):
         if max<0:
             return False
     return min==0
+
 s=input("enter the string: ")
 print(is_valid(s))
