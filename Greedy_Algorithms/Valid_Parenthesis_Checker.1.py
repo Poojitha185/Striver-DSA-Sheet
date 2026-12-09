@@ -11,6 +11,7 @@
 # 5. If min becomes negative, reset it to 0.
 # 6. If max becomes negative, return False (invalid string).
 # 7. At the end, if min == 0, return True; otherwise False.
+
 def is_valid(s):
     min=0
     max=0
@@ -24,9 +25,10 @@ def is_valid(s):
         else:
             min=min-1
             max=max+1
+
         if min<0:
             min=0
-        if max<0:
+        if max<0:                    # max should not be negative(always positive), if it is then invalid return False
             return False
     return min==0
 
