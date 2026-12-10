@@ -3,6 +3,7 @@
 # SC: O(N) - Array of size N is used to implement the stack.fixed size stack is implemented using an array. The size of the stack is determined at the time of creation and cannot be changed dynamically. The stack operations are performed on this fixed-size array, and the space complexity remains O(N) as it depends on the size of the stack.
 
 class Stack:
+    
     def __init__(self,size):
         self.top=-1
         self.st=[-1]*size
@@ -36,12 +37,9 @@ class Stack:
         print(self.st[i],end=" ")
 
 import ast
-
 operations = ast.literal_eval(input("Enter operations: "))
-
 size = int(input("Enter stack size: "))
 st = Stack(size)
-
 for op in operations:
     if op == "isEmpty":
         print(st.isEmpty(st))
