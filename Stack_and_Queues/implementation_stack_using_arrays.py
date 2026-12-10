@@ -31,8 +31,27 @@ class Stack:
      for i in range(self.top+1):
         print(self.st[i],end=" ")
 
-size=int(input("enter the size of stack: "))
-st=Stack(size)
+import ast
+
+operations = ast.literal_eval(input("Enter operations: "))
+
+size = int(input("Enter stack size: "))
+st = Stack(size)
+
+for op in operations:
+    if op == "isEmpty":
+        print(st.isEmpty(st))
+    elif op == "size":
+        print(st.size(st))
+    elif op == "display":
+        st.display(st)
+    elif op=="top":
+        print(st.top(st))
+    elif op=="pop":
+        st.pop(st)
+    elif op=="push":
+        x = int(input("Enter element to push: "))
+        st.push(st, x)
 
 
 
