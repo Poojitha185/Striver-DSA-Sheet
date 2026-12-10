@@ -1,3 +1,7 @@
+# TC: push(), pop(), peek(), size(), isEmpty() -> O(1)
+# display() -> O(N)
+# SC: O(N) - Array of size N is used to implement the stack.fixed size stack is implemented using an array. The size of the stack is determined at the time of creation and cannot be changed dynamically. The stack operations are performed on this fixed-size array, and the space complexity remains O(N) as it depends on the size of the stack.
+
 class Stack:
     def __init__(self,size):
         self.top=-1
