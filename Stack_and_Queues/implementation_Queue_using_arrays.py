@@ -1,3 +1,6 @@
+# TC: push(), pop(), top(), size(), isEmpty() -> O(1)
+# display() -> O(N)
+# SC: O(N) - Array of size N is used to implement the queue.
 
 class Queue:
 
