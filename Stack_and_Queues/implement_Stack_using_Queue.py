@@ -45,16 +45,12 @@ for op in operations:
     if op == "push":
         x = int(input("Enter element to push: "))
         s.push(x)
-
     elif op == "pop":
         print(s.pop())
-
     elif op == "top":
         print(s.top())
-
     elif op == "size":
         print(s.size())
-
     elif op == "isEmpty":
         print(s.isEmpty())
 
