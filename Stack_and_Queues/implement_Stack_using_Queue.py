@@ -39,7 +39,6 @@ class stack:
 
 operations = input("Enter operations: ").split(",")
 s = stack()
-
 for op in operations:
     op = op.strip()
     if op == "push":
