@@ -10,7 +10,6 @@ class stack:
     def push(self, x):
         s = self.q.qsize()
         self.q.put(x)
-
         for i in range(1, s+1):
             self.q.put(self.q.get())
 
@@ -38,13 +37,11 @@ class stack:
     def isEmpty(self):
         return self.q.empty()
 
-
 operations = input("Enter operations: ").split(",")
 s = stack()
 
 for op in operations:
     op = op.strip()
-
     if op == "push":
         x = int(input("Enter element to push: "))
         s.push(x)
