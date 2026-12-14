@@ -4,6 +4,7 @@
 #A queue removes the oldest value first, while a stack removes the newest value first. Keeping the queue front at the top of mainStack solves the difference.
 #During push(), all existing values move to helperStack. The new value enters mainStack, and all older values move back. The oldest value then remains at the top.
 #This approach makes pop() and peek() easy, but push() takes O(N) time.
+#This is useful and less expensive when pop() and peek() are called more often than push().Bcz pop() and peek() take O(1) time, while push() takes O(N) time.
 
 class Queue:
     def __init__(self):
