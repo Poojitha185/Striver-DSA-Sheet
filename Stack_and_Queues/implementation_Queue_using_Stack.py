@@ -1,6 +1,10 @@
 #Time Complexity: O(2N) for push(), because all existing values move to helperStack and then back to mainStack. pop(), peek(), and empty() take O(1) time because the queue front always remains at the top of mainStack.
 #Space Complexity: O(N), mainStack and helperStack can each require space for up to N values. Counting both stack capacities gives O(N) + O(N) = O(2*N). Removing the constant factor simplifies the total to O(N).
 
+#A queue removes the oldest value first, while a stack removes the newest value first. Keeping the queue front at the top of mainStack solves the difference.
+#During push(), all existing values move to helperStack. The new value enters mainStack, and all older values move back. The oldest value then remains at the top.
+#This approach makes pop() and peek() easy, but push() takes O(N) time.
+
 class Queue:
     def __init__(self):
         self.stack1=[]
