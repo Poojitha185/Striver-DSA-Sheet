@@ -1,6 +1,9 @@
 #Time Complexity: O(N) for push(), because all existing values move to helperStack and then back to mainStack. pop(), peek(), and empty() take O(1) time because the queue front always remains at the top of mainStack.
 #Space Complexity: O(N), mainStack and helperStack can each require space for up to N values. Counting both stack capacities gives O(N) + O(N) = O(2*N). Removing the constant factor simplifies the total to O(N).
 
+#Moving all values during every push() is unnecessary. New values stay in inputStack until peek() or pop() needs the queue front.This method uses lazy transfer, meaning values move from inputStack to outputStack only when outputStack becomes empty.
+#The transfer reverses the order and places the oldest value on top. Each value moves only once, so the average time per operation is O(1).
+#this approach is useful and less expensive when push() is called more often than pop() and peek().Bcz push() takes O(1) time, while pop() and peek() take O(N) time in worst case but O(1) time in average case.
 
 class Queue:
     def __init__(self):
