@@ -1,0 +1,41 @@
+class Queue:
+    def __init__(self):
+        self.stack1=[]
+        self.stack2=[]
+    def push(self, x):
+        self.stack1.append(x)
+    def pop(self):
+        if len(self.stack2)!=0:
+            return (self.stack2.pop())
+        else:
+            while len(self.stack1) != 0:                   #instaed of stack2 = stack1 → Both refer to the same list.we use while + pop() + append() → Transfers and reverses elements this is what needed
+              self.stack2.append(self.stack1.pop())
+            return (self.stack2.pop())
+    def top(self):
+        if len(self.stack2)!=0:
+            return (self.stack2[-1])
+        else:
+            while len(self.stack1) != 0:
+               self.stack2.append(self.stack1.pop())
+            return (self.stack2[-1])
+    def size(self):
+        return len(self.stack1) + len(self.stack2)
+    
+    def isEmpty(self):
+        return len(self.stack1) == 0 and len(self.stack2) == 0
+    
+operations = input("Enter operations: ").split(",")
+q=Queue()
+for op in operations:
+    op=op.strip()
+    if op.startswith("push"):
+        x=int(input("Enter element to push: "))
+        q.push(x)
+    elif op=="pop":
+        print(q.pop())
+    elif op=="top":
+        print(q.top())
+    elif op=="size":
+        print(q.size())
+    elif op=="isEmpty":
+        print(q.isEmpty())
