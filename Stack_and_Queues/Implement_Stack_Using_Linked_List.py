@@ -58,7 +58,6 @@ class Solution:
     def size(self) -> int:
         return self.count
 
-
 # Driver code
 def main() -> None:
     obj = Solution()
@@ -71,7 +70,6 @@ def main() -> None:
     print(obj.peek())
     print(obj.size())
     print(str(obj.isEmpty()).lower())
-
 
 if __name__ == "__main__":
     main()
