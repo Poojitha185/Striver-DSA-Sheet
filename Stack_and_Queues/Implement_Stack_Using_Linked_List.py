@@ -1,3 +1,6 @@
+#Time Complexity: O(1), because each push, pop, peek, isEmpty, and size operation only accesses the top pointer and the counter.
+#Space Complexity: O(N), because N stored stack values need N linked list nodes. Each individual operation uses O(1) extra space.
+
 class Node:
     def __init__(self, value):
         self.value = value
