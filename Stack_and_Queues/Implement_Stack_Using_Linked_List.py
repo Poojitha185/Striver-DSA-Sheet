@@ -1,75 +1,60 @@
 class Node:
-    # Creates one linked list node.
-    def __init__(self, value: int) -> None:
-        self.data = value
+    def __init__(self, value):
+        self.value = value
         self.next = None
 
+class LinkedList:
+    def __init__(self):
+        self.top = None
+        self.size = 0
 
-class Solution:
-    # Initializes an empty linked list stack.
-    def __init__(self) -> None:
-        self.top_node = None
-        self.count = 0
+    def push(self, x):
+        new_node = Node(x)
+        new_node.next = self.top
+        self.top = new_node
+        self.size += 1
 
-    # Inserts a value at stack top.
-    def push(self, value: int) -> None:
-        new_node = Node(value)
-
-        # New node points to the old top.
-        # Existing values stay below the new value.
-        new_node.next = self.top_node
-
-        # Top moves to the newest node.
-        self.top_node = new_node
-
-        # Count grows after one inserted value.
-        self.count += 1
-
-    # Removes and returns the top value.
-    def pop(self) -> int:
-        # Empty stack access causes underflow.
-        if self.top_node is None:
+    def pop(self):
+        if self.top is None:
             return -1
+        temp = self.top
+        self.top = self.top.next
+        self.size -= 1
+        return temp.value
 
-        removed_node = self.top_node
-        removed_value = removed_node.data
-
-        # Next node becomes top after removal.
-        self.top_node = self.top_node.next
-
-        # Count shrinks after one removed value.
-        self.count -= 1
-
-        return removed_value
-
-    # Returns the top value without removal.
-    def peek(self) -> int:
-        # Empty stack access has no top value.
-        if self.top_node is None:
+    def top_node(self):
+        if self.top is None:
             return -1
+        return self.top.value
 
-        return self.top_node.data
+    def size_count(self):
+        return self.size
 
-    # Checks whether the stack has no nodes.
-    def isEmpty(self) -> bool:
-        return self.top_node is None
+    def isEmpty(self):
+        return self.top is None
 
-    # Returns the number of stored values.
-    def size(self) -> int:
-        return self.count
+    def display(self):
+        temp = self.top
+        while temp:
+            print(temp.value, end=" ")
+            temp = temp.next
+        print()
 
-# Driver code
-def main() -> None:
-    obj = Solution()
-    obj.push(10)
-    obj.push(20)
-    obj.push(30)
 
-    print(obj.peek())
-    print(obj.pop())
-    print(obj.peek())
-    print(obj.size())
-    print(str(obj.isEmpty()).lower())
+ll = LinkedList()
+operations = input("Enter operations: ").split(",")
 
-if __name__ == "__main__":
-    main()
+for op in operations:
+    op = op.strip().strip('"').strip("'")
+
+    if op.startswith("push"):
+        x = int(op[5:-1])
+        ll.push(x)
+    elif op == "pop":
+        print(ll.pop())
+    elif op == "top":
+        print(ll.top_node())
+    elif op == "isEmpty":
+        print(ll.isEmpty())
+    elif op == "display":
+        ll.display()
