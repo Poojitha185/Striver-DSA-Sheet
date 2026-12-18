@@ -55,6 +55,5 @@ def main() -> None:
     print(queue.dequeue())
     print(str(queue.isEmpty()).lower())
 
-
 if __name__ == "__main__":
     main()
